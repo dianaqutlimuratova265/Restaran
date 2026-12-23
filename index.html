@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lazzat Restorani</title>
+    <!-- CSS faylni ulash -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Saytning yuqori qismi (Header) -->
+    <header>
+        <div class="logo">🍽️ Lazzat</div>
+        <nav>
+            <a href="#bosh-sahifa">Bosh sahifa</a>
+            <a href="#menyu">Menyu</a>
+            <a href="#bron">Joy bron qilish</a>
+        </nav>
+        <!-- Savatcha tugmasi -->
+        <button class="savatcha-btn" onclick="savatchaniOchish()">
+            🛒 Savatcha (<span id="savatcha-soni">0</span>)
+        </button>
+    </header>
+
+    <!-- Asosiy banner (Hero qismi) -->
+    <section id="bosh-sahifa" class="hero">
+        <h1>Mazali milliy va yevropa taomlari!</h1>
+        <p>Oilangiz va do'stlaringiz bilan maroqli vaqt o'tkazing.</p>
+        <a href="#menyu" class="asosiy-btn">Menyuni ko'rish</a>
+    </section>
+
+    <!-- Menyu qismi -->
+    <section id="menyu" class="menyu-qismi">
+        <h2>Bizning menyu</h2>
+        <div class="taomlar-container">
+            
+            <!-- 1-taom -->
+            <div class="taom-karta">
+                <div class="taom-rasm">🍲</div>
+                <h3>O'zbekcha Osh</h3>
+                <p>Zirvak, sabzi va yumshoq mol go'shtidan tayyorlangan to'yimli palov.</p>
+                <div class="narx-va-tugma">
+                    <span class="narx">35 000 so'm</span>
+                    <button onclick="savatchagaQoshish('O\'zbekcha Osh', 35000)">Qo'shish</button>
+                </div>
+            </div>
+
+            <!-- 2-taom -->
+            <div class="taom-karta">
+                <div class="taom-rasm">🍢</div>
+                <h3>Molt go'shtidan Shashlik</h3>
+                <p>Ko'mirda pishirilgan, piyoz va sirka bilan tortiladigan shashlik.</p>
+                <div class="narx-va-tugma">
+                    <span class="narx">22 000 so'm</span>
+                    <button onclick="savatchagaQoshish('Shashlik', 22000)">Qo'shish</button>
+                </div>
+            </div>
+
+            <!-- 3-taom -->
+            <div class="taom-karta">
+                <div class="taom-rasm">🥟</div>
+                <h3>Toshkent Manti</h3>
+                <p>Yupqa xamir, mayda to'g'ralgan go'sht va piyozdan tayyorlangan.</p>
+                <div class="narx-va-tugma">
+                    <span class="narx">28 000 so'm</span>
+                    <button onclick="savatchagaQoshish('Toshkent Manti', 28000)">Qo'shish</button>
+                </div>
+            </div>
+
+            <!-- 4-taom -->
+            <div class="taom-karta">
+                <div class="taom-rasm">🥗</div>
+                <h3>Sezar Salati</h3>
+                <p>Yangi sabzavotlar, tovuq go'shti, pishloq va maxsus sous.</p>
+                <div class="narx-va-tugma">
+                    <span class="narx">30 000 so'm</span>
+                    <button onclick="savatchagaQoshish('Sezar Salati', 30000)">Qo'shish</button>
+                </div>
+            </div>
+
+            <!-- 5-taom -->
+            <div class="taom-karta">
+                <div class="taom-rasm">🍵</div>
+                <h3>Ko'k choy (Limonli)</h3>
+                <p>Issiq va tetiklantiruvchi limonli ko'k choy.</p>
+                <div class="narx-va-tugma">
+                    <span class="narx">8 000 so'm</span>
+                    <button onclick="savatchagaQoshish('Limonli choy', 8000)">Qo'shish</button>
+                </div>
+            </div>
+
+            <!-- 6-taom -->
+            <div class="taom-karta">
+                <div class="taom-rasm">🍰</div>
+                <h3>Medovik Torti</h3>
+                <p>Asalli va yumshoq kremli uy sharoitida tayyorlangan shirinlik.</p>
+                <div class="narx-va-tugma">
+                    <span class="narx">20 000 so'm</span>
+                    <button onclick="savatchagaQoshish('Medovik Torti', 20000)">Qo'shish</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Joy bron qilish qismi -->
+    <section id="bron" class="bron-qismi">
+        <h2>Stol bron qilish</h2>
+        <form id="bron-formasi" onsubmit="bronQilish(event)">
+            <input type="text" id="ism" placeholder="Ismingiz" required>
+            <input type="tel" id="telefon" placeholder="Telefon raqamingiz (+998...)" required>
+            <input type="number" id="odam-soni" placeholder="Necha kishi?" min="1" max="20" required>
+            <input type="date" id="sana" required>
+            <button type="submit" class="asosiy-btn">Buyurtma berish</button>
+        </form>
+        <p id="bron-xabar" class="xabar"></p>
+    </section>
+
+    <!-- Saytning pastki qismi (Footer) -->
+    <footer>
+        <p>&copy; 2026 Lazzat Restorani. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <!-- Savatcha oynasi (Modal) -->
+    <div id="savatcha-modal" class="modal">
+        <div class="modal-mazmun">
+            <span class="yopish" onclick="savatchaniYopish()">&times;</span>
+            <h2>Sizning savatchangiz</h2>
+            <ul id="savatcha-royxat">
+                <!-- JavaScript orqali taomlar shu yerga qo'shiladi -->
+            </ul>
+            <h3>Jami: <span id="jami-narx">0</span> so'm</h3>
+            <div class="modal-tugmalar">
+                <button onclick="savatchaniTozalash()" class="tozalash-btn">Tozalash</button>
+                <button onclick="buyurtmaBerish()" class="asosiy-btn">Buyurtma berish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript faylni ulash -->
+    <script src="script.js"></script>
+</body>
+</html>
